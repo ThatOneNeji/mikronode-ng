@@ -70,6 +70,14 @@ Notes the changelog doesn't carry:
 never finish (`follow`, `monitor-traffic`, `listen`, `=interval=`) must set `ch.saveBuffer = false` in the
 write callback, or memory grows for as long as they run.
 
+Since 1.7.0 every `!re` row is its own `read` event (`parseItems` gives a one-item array). Before, rows were
+grouped by TCP chunk, which was timing-dependent and is what misrouted rows between channels; don't
+reintroduce batching in `lib/`. A consumer that wants batches collects them itself (e.g. 100-200 ms).
+
+Removals in `listen`/`follow` streams arrive as `{".id":"*D5",".dead":"true"}` (id only, `.dead` is a
+string). In `/log/print =follow=` / `=follow-only=` they are RouterOS dropping its oldest in-memory log
+line as each new one arrives, not an error (seen on a device 2026-11-04).
+
 ## Branches and releases
 
 Work on `develop`, merge to `main` for releases, tag `vX.Y.Z`. Commit only when the user asks.
