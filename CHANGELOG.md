@@ -7,6 +7,21 @@ and this project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ## [Unreleased]
 
+## [1.8.0] - 2026-12-07
+
+### Added
+
+- `examples/monitorWireguard.js`: WireGuard interfaces (one-off list) and their peers' live state
+  (`last-handshake`, `rx`/`tx`, current endpoint) via `/interface/wireguard/peers/print =interval=`.
+  Private and preshared keys are redacted before logging.
+
+## [1.7.0] - 2026-11-04
+
+### Changed
+
+- Every `!re` row is now its own `read` event (`parseItems` gives a one-item array). Rows used to be
+  grouped by TCP chunk, which depended on timing. A consumer that wants batches collects them itself.
+
 ### Fixed
 
 - **Replies of several channels on one connection no longer get mixed up.** Incoming data was
@@ -124,7 +139,9 @@ First release of the fork, published as `@thatoneneji/mikronode-ng`.
 Releases of the original [`mikronode-ng`](https://github.com/gtjoseph/mikronode-ng) by Brandon Myers
 and George Joseph.
 
-[Unreleased]: https://github.com/ThatOneNeji/mikronode-ng/compare/v1.6.0...develop
+[Unreleased]: https://github.com/ThatOneNeji/mikronode-ng/compare/v1.8.0...develop
+[1.8.0]: https://github.com/ThatOneNeji/mikronode-ng/compare/v1.7.0...v1.8.0
+[1.7.0]: https://github.com/ThatOneNeji/mikronode-ng/compare/v1.6.0...v1.7.0
 [1.6.0]: https://github.com/ThatOneNeji/mikronode-ng/compare/v1.5.0...v1.6.0
 [1.5.0]: https://github.com/ThatOneNeji/mikronode-ng/compare/v1.4.0...v1.5.0
 [1.4.0]: https://github.com/ThatOneNeji/mikronode-ng/compare/v1.3.0...v1.4.0
