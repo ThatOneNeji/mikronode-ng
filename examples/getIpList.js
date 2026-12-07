@@ -1,3 +1,7 @@
+/**
+ * This example shows how to get information from a MikroTik router using the MikroNode library.
+ * But it does not look like it is been used
+ */
 const MikroNode = require('../lib/index.js');
 
 let connection = MikroNode.getConnection(process.argv[2], process.argv[3], process.argv[4], {

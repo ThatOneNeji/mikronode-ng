@@ -9,6 +9,11 @@
 // row until 'done', which never comes here, so memory would grow for as long as it runs.
 // write() turns saveBuffer back on, so it has to be done there and not before.
 //
+// Rows like {".id":"*D5",".dead":"true"} are not errors: RouterOS keeps only a fixed
+// number of log lines in memory and drops the oldest one as each new one arrives (seen
+// on a device 2026-11-04). Before 1.7.0 the drop sometimes arrived in the same array as
+// the new entry, but only by chance; since 1.7.0 every row is its own 'read'.
+//
 // Usage: node monitorLog.js <host> <user> <password> [follow-only|follow]
 const MikroNode = require('../lib/index.js');
 

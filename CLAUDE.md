@@ -50,8 +50,8 @@ depends on this library. Keep this library generic; Node-RED-specific code belon
 `examples/` doubles as the debugging reference for the plugin's nodes: each `monitor*.js` mirrors one
 plugin node so a RouterOS upgrade can be checked against the API layer on its own, without Node-RED.
 Keep them in step with the plugin (`monitorTraffic`, `monitorRoutes`, `monitorWifiRegistration`,
-`monitorOvpnClient`, `monitorLog`, `monitorWifiCfg`, `getInformation`, ...). `monitorWifiCfg` is ahead of
-the plugin: its `mikrotik-wifi-config` node doesn't exist yet.
+`monitorOvpnClient`, `monitorLog`, `monitorWifiCfg`, `monitorWireguard`, `getInformation`, ...).
+`monitorWireguard` is ahead of the plugin: its `mikrotik-wireguard` node doesn't exist yet.
 
 ## History
 
@@ -69,6 +69,14 @@ Notes the changelog doesn't carry:
 `Channel.saveBuffer` (default on, re-enabled by every `write()`) keeps each row until `done`. Commands that
 never finish (`follow`, `monitor-traffic`, `listen`, `=interval=`) must set `ch.saveBuffer = false` in the
 write callback, or memory grows for as long as they run.
+
+Since 1.7.0 every `!re` row is its own `read` event (`parseItems` gives a one-item array). Before, rows were
+grouped by TCP chunk, which was timing-dependent and is what misrouted rows between channels; don't
+reintroduce batching in `lib/`. A consumer that wants batches collects them itself (e.g. 100-200 ms).
+
+Removals in `listen`/`follow` streams arrive as `{".id":"*D5",".dead":"true"}` (id only, `.dead` is a
+string). In `/log/print =follow=` / `=follow-only=` they are RouterOS dropping its oldest in-memory log
+line as each new one arrives, not an error (seen on a device 2026-11-04).
 
 ## Branches and releases
 

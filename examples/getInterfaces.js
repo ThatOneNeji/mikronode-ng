@@ -1,3 +1,7 @@
+/**
+ * This example shows how to get information from a MikroTik router using the MikroNode library.
+ * But it does not look like it is been used
+ */
 const MikroNode = require('../lib/index.js');
 
 let interfaceList = {};
